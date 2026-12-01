@@ -1,0 +1,17 @@
+[project]
+name = "barong"
+version = "0.0.1"
+description = "Barong: LM bahasa Bali dari nol (arsitektur, kode, tokenizer sendiri)"
+requires-python = ">=3.12,<3.14"
+license = "Apache-2.0"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 119
+target-version = "py312"
