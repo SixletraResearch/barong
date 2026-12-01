@@ -1,0 +1,27 @@
+# PyTorch CPU sampai driver NVIDIA terpasang:
+#   uv pip install torch --index-url https://download.pytorch.org/whl/cpu
+# transformers dipasang dari clone lokal (hanya untuk baseline & pembanding, bukan untuk modeling Barong):
+#   uv pip install -e ../transformers
+huggingface_hub
+tokenizers
+safetensors
+pyarrow
+numpy
+regex
+datasketch
+mwparserfromhell
+pyyaml
+ruff
+pytest
+fasttext-numpy2-wheel
+fonttools
+brotli
+pymupdf
+beautifulsoup4
+lxml
+pillow
+uharfbuzz
+gguf
+# TUI obrolan (python -m barong.chat)
+textual
+openpyxl  # lembar penilaian penutur asli (eval/human_sheet.py)
