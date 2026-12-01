@@ -1,0 +1,23 @@
+# Tidak dipublikasikan (keputusan pemilik)
+/DECISIONS.md
+/PROMPT.md
+/reports/
+/scripts/
+
+# Data, run, dan model: besar, dan lisensi tiap sumber berbeda (lihat data/manifest.csv)
+/data/*
+!/data/manifest.csv
+!/data/README.md
+/runs/
+/exports/
+/release/
+
+# Lingkungan dan alat lokal
+/.venv/
+/.claude/
+/.agents/
+/.ai/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
