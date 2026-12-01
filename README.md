@@ -1,5 +1,11 @@
 # Barong
 
+| | |
+|---|---|
+| 📄 Paper | [Barong Technical Report (PDF)](paper/barong_technical_report.pdf) |
+| 🤗 Model | [huggingface.co/sixletra/barong](https://huggingface.co/sixletra/barong) |
+| 💻 Kode | [github.com/SixletraResearch/barong](https://github.com/SixletraResearch/barong) |
+
 Barong adalah model bahasa (LM) decoder-only untuk **bahasa Bali** yang dilatih dari nol. Arsitektur, kode model
 (PyTorch murni), dan tokenizer-nya ditulis sendiri. Semua ablasi dan pelatihan berjalan di satu laptop
 (RTX 3050 Ti 4 GB).
@@ -10,8 +16,9 @@ Barong adalah model bahasa (LM) decoder-only untuk **bahasa Bali** yang dilatih 
 > pipeline, tokenizer, model, ablations, fine-tuning, evaluation, GGUF export, and a terminal chat app. Training data
 > and model weights are not included. Code license: Apache-2.0.
 
-**Status: model uji coba (25M–100M).** Repositori ini berisi kode untuk seluruh alur kerja. Data latih dan bobot model
-tidak disertakan.
+**Status: model uji coba (25M–100M).** Repositori ini berisi kode untuk seluruh alur kerja. Data latih tidak
+disertakan. Bobot model terjemahan beserta berkas GGUF Q8_0 ada di
+[Hugging Face](https://huggingface.co/sixletra/barong).
 
 ## Hasil singkat
 
@@ -35,6 +42,27 @@ Model uji coba 50M (d512, 12 layer, 50,6M parameter, 300 juta token pralatih, ±
 Qwen3 dan Gemma3 hanya dipakai sebagai pembanding evaluasi. Bobot, tokenizer, kode, dan keluarannya tidak pernah masuk
 ke Barong (tidak ada distilasi atau data sintetis dari keduanya).
 
+## Paper
+
+[**Barong Technical Report: A Balinese Language Model Trained from Scratch under Data Scarcity**](paper/barong_technical_report.pdf)
+(SixLetra Research, 2026; bahasa Inggris). Isinya:
+- arsitektur, data, tokenizer, dan ablasi;
+- empat putaran fine-tuning;
+- protokol evaluasi, yaitu apa saja yang perlu dievaluasi untuk model bahasa dengan data sedikit;
+- analisis bagaimana data yang sedikit membuat model mengarang isi (halusinasi).
+
+Kalau memakai Barong dalam penelitian, silakan rujuk:
+
+```bibtex
+@techreport{sixletra2026barong,
+  title       = {Barong Technical Report: A Balinese Language Model Trained from Scratch under Data Scarcity},
+  author      = {{SixLetra Research}},
+  institution = {SixLetra Research},
+  year        = {2026},
+  url         = {https://github.com/SixletraResearch/barong}
+}
+```
+
 ## Isi repositori
 
 | Folder | Isi |
@@ -51,6 +79,7 @@ ke Barong (tidak ada distilasi atau data sintetis dari keduanya).
 | `tests/` | Tes pytest |
 | `configs/` | Config pembanding (Qwen3, Gemma3) untuk tabel Fase 0 |
 | `data/manifest.csv` | Semua sumber data: URL, lisensi, peran, sha256, status |
+| `paper/` | Technical report (PDF) |
 
 ## Instalasi
 
@@ -90,7 +119,7 @@ Format prompt: `<s>` + `<latin>` (Bali) atau `<id>` (Indonesia) + kalimat + bari
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-repo = "exports/barong-uji-50m-p4a-s2"
+repo = "sixletra/barong"  # atau folder lokal hasil ekspor, mis. exports/barong-uji-50m-p4a-s2
 tok = AutoTokenizer.from_pretrained(repo, trust_remote_code=True)
 model = AutoModelForCausalLM.from_pretrained(repo, trust_remote_code=True).eval()
 
