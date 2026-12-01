@@ -21,3 +21,7 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+
+# Paper: hanya PDF yang dipublikasikan; sumber, skrip build, dan logo tetap lokal
+/paper/*
+!/paper/barong_technical_report.pdf
